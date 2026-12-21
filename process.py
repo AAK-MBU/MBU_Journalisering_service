@@ -663,6 +663,7 @@ def extract_ssn(os2formwebform_id, parsed_form_data):
             "indmeldelse_i_modtagelsesklasse"
             | "ansoegning_om_koersel_af_skoleel"
             | "ansoegning_om_midlertidig_koerse"
+            | "application_for_enrolment_in_a_r"
         ):
             if parsed_form_data["data"].get("cpr_barnets_nummer", "") != "":
                 return parsed_form_data["data"]["cpr_barnets_nummer"].replace("-", "")
@@ -674,6 +675,10 @@ def extract_ssn(os2formwebform_id, parsed_form_data):
                 return parsed_form_data["data"]["elevens_cpr_nummer"].replace("-", "")
             if parsed_form_data["data"].get("cpr_barnet", "") != "":
                 return parsed_form_data["data"]["cpr_barnet"].replace("-", "")
+            if parsed_form_data["data"].get("barnets_cpr_nummer_mitid", "") != "":
+                return parsed_form_data["data"]["barnets_cpr_nummer_mitid"].replace("-", "")
+            if parsed_form_data["data"].get("barnets_cpr_nummer_manuelt", "") != "":
+                return parsed_form_data["data"]["barnets_cpr_nummer_manuelt"].replace("-", "")
             return None
             # TEST webform_id'er. Prod id i journalize_process.py
         case "tilmelding_til_modersmaalsunderv":
